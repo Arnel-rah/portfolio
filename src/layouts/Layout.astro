@@ -25,8 +25,8 @@ const fontsHref =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1e7" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17211c" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff6fb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#160d18" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -74,7 +74,7 @@ const fontsHref =
   </head>
 
   <body
-    class="min-h-dvh overflow-x-hidden bg-[#f4f1e7] text-[#24302a] antialiased transition-colors duration-200 selection:bg-[#b9cbb9] selection:text-[#17211c] dark:bg-[#17211c] dark:text-[#edf1e8] dark:selection:bg-[#4d705b] dark:selection:text-white"
+    class="min-h-dvh overflow-x-hidden bg-[#fff6fb] text-[#281522] antialiased transition-colors duration-200 selection:bg-[#f5b5d3] selection:text-[#281522] dark:bg-[#160d18] dark:text-[#fff0f8] dark:selection:bg-[#85265a] dark:selection:text-white"
   >
     <main class="mx-auto w-full max-w-4xl px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 sm:px-8 sm:pb-16 sm:pt-6">
       <slot />
@@ -128,10 +128,10 @@ const fontsHref =
 
   .hero-name {
     font-family: "Geist Pixel Grid", "JetBrains Mono", monospace;
-    font-size: clamp(1.5rem, 8vw, 3rem);
+    font-size: clamp(1.25rem, 7vw, 3rem);
     font-weight: 400;
     letter-spacing: -0.025em;
-    line-height: 1.05;
+    line-height: 1.1;
     max-width: 100%;
     min-width: 0;
     overflow-wrap: anywhere;
@@ -155,16 +155,8 @@ const fontsHref =
   }
 
   @media (max-width: 479px) {
-    .hero-layout {
-      flex-direction: column;
-    }
-
-    .hero-avatar {
-      display: none;
-    }
-
-    .hero-layout > .min-w-0 {
-      width: 100%;
+    .hero-name {
+      font-size: clamp(1.4rem, 7.8vw, 2.15rem);
     }
   }
 
@@ -174,7 +166,7 @@ const fontsHref =
   }
 
   :focus-visible {
-    outline: 2px solid #557c64;
+    outline: 2px solid #db2777;
     outline-offset: 3px;
   }
 </style>

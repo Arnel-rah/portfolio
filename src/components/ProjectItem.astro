@@ -17,10 +17,10 @@ const { title, description, tech, repo, badge, index } = Astro.props;
   href={repo}
   target="_blank"
   rel="noopener noreferrer"
-  class="group block border-l-[3px] border-[#b56f4a] bg-[#faf8f1] px-4 py-5 transition-colors hover:border-[#557c64] hover:bg-[#fdfcf7] dark:border-[#c17a55] dark:bg-[#1d2922] dark:hover:border-[#91aa96] dark:hover:bg-[#202f27] sm:-mx-3 sm:px-6 sm:py-6"
+  class="group block border-l-[3px] border-[#e12d87] bg-[#fffafd] px-4 py-5 transition-colors hover:border-[#c2186a] hover:bg-white dark:border-[#ff78be] dark:bg-[#211321] dark:hover:border-[#ff9dce] dark:hover:bg-[#29182a] sm:-mx-3 sm:px-6 sm:py-6"
 >
   <div class="flex items-start gap-2 sm:gap-3">
-    <span class="shrink-0 min-w-5 select-none font-mono text-xs leading-6 text-[#557c64] sm:text-sm">
+    <span class="shrink-0 min-w-5 select-none font-mono text-xs leading-6 text-[#c2186a] sm:text-sm dark:text-[#ff78be]">
       {index ? String(index).padStart(2, "0") : "↗"}
     </span>
 
@@ -32,8 +32,8 @@ const { title, description, tech, repo, badge, index } = Astro.props;
           </h3>
 
           {badge && (
-            <span class="inline-flex items-center gap-1.5 border border-[#aeb9ae] bg-[#edf0e6] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#557c64] dark:border-[#405348] dark:bg-[#26352d] dark:text-[#a8baa9]">
-              <span class="h-1.5 w-1.5 rounded-full bg-[#b56f4a]"></span>
+            <span class="inline-flex items-center gap-1.5 border border-[#efc0d7] bg-[#fff0f7] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#a91d5f] dark:border-[#65405a] dark:bg-[#351d34] dark:text-[#ff9dce]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#e12d87]"></span>
               {badge}
             </span>
           )}
