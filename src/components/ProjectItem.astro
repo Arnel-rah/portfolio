@@ -17,7 +17,7 @@ const { title, description, tech, repo, badge, index } = Astro.props;
   href={repo}
   target="_blank"
   rel="noopener noreferrer"
-  class="group block border-l-[3px] border-[#e12d87] bg-[#fffafd] px-4 py-5 transition-colors hover:border-[#c2186a] hover:bg-white dark:border-[#ff78be] dark:bg-[#211321] dark:hover:border-[#ff9dce] dark:hover:bg-[#29182a] sm:-mx-3 sm:px-6 sm:py-6"
+  class="group -mx-2 block border-b border-[#e7bfd2] px-2 py-5 transition-colors hover:border-[#c2186a] dark:border-[#56364b] dark:hover:border-[#ff78be] last:border-0 sm:py-6"
 >
   <div class="flex items-start gap-2 sm:gap-3">
     <span class="shrink-0 min-w-5 select-none font-mono text-xs leading-6 text-[#c2186a] sm:text-sm dark:text-[#ff78be]">
@@ -27,19 +27,19 @@ const { title, description, tech, repo, badge, index } = Astro.props;
     <div class="min-w-0 flex-1 font-mono">
       <div class="flex items-start justify-between gap-3">
         <div class="flex min-w-0 flex-wrap items-center gap-2.5 font-mono">
-          <h3 class="text-base font-semibold text-slate-950 dark:text-white sm:text-lg">
+          <h3 class="text-base font-semibold text-slate-950 transition-colors group-hover:text-[#c2186a] dark:text-white dark:group-hover:text-[#ff78be] sm:text-lg">
             {title}
           </h3>
 
           {badge && (
-            <span class="inline-flex items-center gap-1.5 border border-[#efc0d7] bg-[#fff0f7] px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#a91d5f] dark:border-[#65405a] dark:bg-[#351d34] dark:text-[#ff9dce]">
+            <span class="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#a91d5f] dark:text-[#ff9dce]">
               <span class="h-1.5 w-1.5 rounded-full bg-[#e12d87]"></span>
               {badge}
             </span>
           )}
         </div>
 
-        <span class="mt-0.5 shrink-0 text-stone-300 dark:text-stone-700">
+        <span class="mt-0.5 shrink-0 text-stone-300 transition-colors group-hover:text-[#c2186a] dark:text-stone-700 dark:group-hover:text-[#ff78be]">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M7 17 17 7" />
             <path d="M7 7h10v10" />

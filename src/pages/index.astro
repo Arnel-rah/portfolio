@@ -19,8 +19,7 @@ const projects = [
       { name: "Go", icon: "simple-icons:go" },
       { name: "GitHub Actions", icon: "simple-icons:githubactions" },
     ],
-    repo: "https://github.com/Arnel-rah",
-    badge: "Featured",
+    repo: "https://github.com/Arnel-rah"
   },
   {
     title: "System Port Monitor",
@@ -123,7 +122,7 @@ const contacts = [
       </div>
     </div>
 
-    <div class="flex flex-col gap-4 sm:gap-5">
+    <div class="flex flex-col">
       {projects.map((p, index) => <ProjectItem {...p} index={index + 1} />)}
     </div>
 
