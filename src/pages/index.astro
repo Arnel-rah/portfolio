@@ -2,7 +2,6 @@
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Hero from "../components/Hero.astro";
-import AchievementList from "../components/AchievementList.astro";
 import NowSection from "../components/NowSection.astro";
 import ProjectItem from "../components/ProjectItem.astro";
 import Footer from "../components/Footer.astro";
@@ -10,75 +9,52 @@ import { Icon } from "astro-icon/components";
 
 const projects = [
   {
-    title: "Automated Deploy Lab",
-    description:
-      "A reproducible system-delivery environment using Terraform and LocalStack, with containerized services, automated configuration, and pipeline security checks.",
-    tech: [
-      { name: "Terraform", icon: "simple-icons:terraform" },
-      { name: "LocalStack", icon: "lucide:layers" },
-      { name: "Go", icon: "simple-icons:go" },
-      { name: "GitHub Actions", icon: "simple-icons:githubactions" },
-    ],
-    repo: "https://github.com/Arnel-rah"
+    title: "secure-deploy-kit",
+    purpose: "A Terraform learning project for deploying a sample REST API, with LocalStack as the documented local environment.",
+    problem: "Practise infrastructure deployment and security patterns without depending on a live AWS account.",
+    workflow: "GitHub Actions runs build, test, and deploy steps; Terraform provisions the infrastructure. The README documents LocalStack setup and a path to AWS.",
+    contribution: "Built the Terraform project structure, CI workflow, local bootstrap and teardown scripts, and setup and architecture documentation.",
+    tech: ["Terraform", "AWS fundamentals", "LocalStack", "GitHub Actions"],
+    repo: "https://github.com/Arnel-rah/secure-deploy-kit",
+    architecture: "https://github.com/Arnel-rah/secure-deploy-kit/blob/prod/docs/architecture.md",
+    setup: "https://github.com/Arnel-rah/secure-deploy-kit/blob/prod/docs/getting-started.md",
   },
   {
-    title: "System Port Monitor",
-    description:
-      "A Go monitoring utility that reports listening ports and running processes, streams status over gRPC, and exposes a readable terminal interface.",
-    tech: [
-      { name: "Go", icon: "simple-icons:go" },
-      { name: "gRPC", icon: "lucide:network" },
-      { name: "Docker", icon: "simple-icons:docker" },
-    ],
-    repo: "https://github.com/Arnel-rah",
+    title: "UptimeGo",
+    purpose: "A Go CLI and daemon project for checking HTTP endpoints and exposing Prometheus metrics.",
+    problem: "Provide a lightweight way to see endpoint availability and response latency.",
+    workflow: "Configured endpoints are checked concurrently; the project README describes a metrics endpoint and optional Docker-based Prometheus/Grafana demo.",
+    contribution: "Developing a Go monitor with endpoint checks and Prometheus instrumentation. The repository marks the MVP as in progress.",
+    tech: ["Go", "Prometheus", "Docker"],
+    repo: "https://github.com/Arnel-rah/uptimego",
   },
   {
-    title: "Eco-Scale Daemon",
-    description:
-      "A resource-aware Go service built with the Docker SDK to monitor container state and apply automated start or stop policies.",
-    tech: [
-      { name: "Go", icon: "simple-icons:go" },
-      { name: "Docker SDK", icon: "simple-icons:docker" },
-    ],
-    repo: "https://github.com/Arnel-rah",
+    title: "GhostPort",
+    purpose: "A Windows-focused Go terminal interface for inspecting listening ports and their associated processes.",
+    problem: "Find which local process is holding a development port without manually parsing process listings.",
+    workflow: "Refreshes port and process information, supports filtering, and asks for confirmation before terminating a selected process.",
+    contribution: "Built a Go terminal app using a model-view-update structure for process and port inspection.",
+    tech: ["Go", "Bubble Tea", "Windows"],
+    repo: "https://github.com/Arnel-rah/ghost-port",
+    badge: "Windows",
   },
-];
-
-const achievements = [
-  { text: "Automate Linux system setup and repeatable infrastructure with Terraform, Bash, Docker, and declarative configuration." },
-  { text: "Maintain build, test, security, and deployment pipelines for containerized applications with GitHub Actions." },
-  { text: "Develop operational tools in Go and Python for monitoring, process management, logs, and routine administration." },
-  { text: "Based in Madagascar (UTC+3), sharing operational projects and technical learning on GitHub.", href: "https://github.com/Arnel-rah" },
 ];
 
 const sysopsStack = [
   {
-    category: "Systems & IaC",
+    category: "Systems",
     uiIcon: "lucide:terminal",
-    items: [
-      { name: "Linux", icon: "lucide:terminal" },
-      { name: "Terraform", icon: "simple-icons:terraform" },
-      { name: "Bash", icon: "simple-icons:gnubash" },
-    ],
+    items: ["Linux / Debian", "Docker", "Git and GitHub"],
   },
   {
-    category: "Operations & Delivery",
+    category: "Cloud and delivery",
     uiIcon: "lucide:container",
-    items: [
-      { name: "Docker", icon: "simple-icons:docker" },
-      { name: "Compose", icon: "simple-icons:docker" },
-      { name: "GitHub Actions", icon: "simple-icons:githubactions" },
-      { name: "Docker SDK", icon: "simple-icons:docker" },
-    ],
+    items: ["GitHub Actions / CI/CD (fundamentals)", "AWS (fundamentals)", "Terraform (learning)"],
   },
   {
-    category: "Languages & Data",
-    uiIcon: "lucide:terminal",
-    items: [
-      { name: "Go", icon: "simple-icons:go" },
-      { name: "Python", icon: "simple-icons:python" },
-      { name: "Networking", icon: "lucide:network" },
-    ],
+    category: "Monitoring and programming",
+    uiIcon: "lucide:network",
+    items: ["Prometheus", "Grafana", "Go"],
   },
 ];
 
@@ -89,25 +65,33 @@ const contacts = [
 ];
 ---
 
-<Layout title="RAHARINANDRASANA Willys Sadi Arnel — SysOps Engineer">
+<Layout title="RAHARINANDRASANA Willys Sadi Arnel — Junior SysOps Engineer">
   <Nav />
 
   <Hero
     name="RAHARINANDRASANA Willys Sadi Arnel"
-    role="SysOps Engineer"
-    intro="I maintain Linux systems and automate routine operations with Docker, Bash, Terraform, CI/CD, and monitoring tools. My focus is to reduce manual work, improve deployment reliability, and keep services observable. Based in Madagascar."
+    role="Junior SysOps Engineer"
+    intro="L3 student at Haute École d'Informatique (HEI) in Antananarivo, Madagascar. I’m developing practical skills in Linux, infrastructure, and automation, and looking for a first internship in SysOps, DevOps, or infrastructure engineering."
   />
 
-  <AchievementList items={achievements} />
+  <section id="availability" aria-labelledby="availability-heading" class="mb-12 border-y border-[#e7bfd2] py-5 dark:border-[#56364b] sm:mb-16 sm:py-6">
+    <h2 id="availability-heading" class="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-[#8f174f] dark:text-[#ff9dce]">
+      Internship availability
+    </h2>
+    <p class="mt-2 max-w-2xl text-base leading-7 text-slate-700 dark:text-slate-300">
+      I’m currently looking for an internship in SysOps, Linux system administration, DevOps, or infrastructure engineering. I’m based in Madagascar and open to remote or on-site opportunities.
+    </p>
+    <p class="mt-2 font-mono text-sm text-slate-600 dark:text-slate-400">
+      L3 student at Haute École d'Informatique (HEI), Antananarivo.
+    </p>
+  </section>
 
-  <NowSection />
-
-  <section id="projects" class="mb-12 sm:mb-20">
-    <div class="mb-5 flex flex-col items-start gap-3 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
+  <section id="projects" aria-labelledby="projects-heading" class="mb-6 sm:mb-8">
+    <div class="mb-2 flex flex-col items-start gap-3 sm:mb-3 sm:flex-row sm:items-end sm:justify-between">
       <div class="flex items-center gap-2.5">
         <span class="inline-block h-3 w-3 shrink-0 rounded-full bg-[#db2777]"></span>
-        <h2 class="section-title text-slate-950 dark:text-white">
-          Featured Projects
+        <h2 id="projects-heading" class="section-title text-slate-950 dark:text-white">
+          Selected projects
         </h2>
       </div>
       <div class="hidden sm:block">
@@ -138,11 +122,13 @@ const contacts = [
     </div>
   </section>
 
-  <section id="stack" class="mb-12 sm:mb-20">
+  <NowSection />
+
+  <section id="stack" aria-labelledby="stack-heading" class="mb-6 sm:mb-8">
     <div class="mb-5 flex items-center gap-2.5 sm:mb-8">
       <span class="inline-block h-3 w-3 shrink-0 rounded-full bg-[#db2777]"></span>
-      <h2 class="section-title text-slate-950 dark:text-white">
-        SysOps Tech Stack
+      <h2 id="stack-heading" class="section-title text-slate-950 dark:text-white">
+        Technical skills
       </h2>
     </div>
 
@@ -158,9 +144,9 @@ const contacts = [
 
           <ul class="flex flex-col gap-3 font-mono">
             {group.items.map((item) => (
-              <li class="flex items-center gap-3 text-slate-700 dark:text-slate-300 [&_svg]:h-5 [&_svg]:w-5 [&_svg]:shrink-0">
-                <Icon name={item.icon} />
-                <span class="text-base font-semibold">{item.name}</span>
+              <li class="flex items-center gap-3 text-base font-semibold text-slate-700 dark:text-slate-300">
+                <span aria-hidden="true" class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#db2777]"></span>
+                <span>{item}</span>
               </li>
             ))}
           </ul>
@@ -169,10 +155,10 @@ const contacts = [
     </div>
   </section>
 
-  <section id="contact" class="mb-0 sm:mb-12">
+  <section id="contact" aria-labelledby="contact-heading" class="mb-0 sm:mb-12">
     <div class="mb-4 flex items-center gap-2.5">
       <span class="inline-block h-3 w-3 shrink-0 rounded-full bg-[#db2777]"></span>
-      <h2 class="section-title text-slate-950 dark:text-white">
+      <h2 id="contact-heading" class="section-title text-slate-950 dark:text-white">
         Get in touch
       </h2>
     </div>
@@ -185,19 +171,17 @@ const contacts = [
       >hello@sadiarnel.me</a>.
     </p>
 
-    <ul class="flex items-center gap-4 font-mono">
+    <ul class="flex flex-wrap items-center gap-3 font-mono">
       {contacts.map((item) => (
         <li>
           <a
             href={item.href}
             target={item.href.startsWith("http") ? "_blank" : undefined}
             rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-            aria-label={item.label}
-            title={item.label}
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#e7bfd2] bg-[#fffafd] text-[#5b344a] transition-colors hover:border-[#db2777] hover:bg-[#db2777] hover:text-white dark:border-[#56364b] dark:bg-[#241726] dark:text-[#f2dce8] dark:hover:border-[#ff78be] [&_svg]:h-5 [&_svg]:w-5"
+            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#e7bfd2] bg-[#fffafd] px-4 py-2 text-sm text-[#5b344a] transition-colors hover:border-[#db2777] hover:bg-[#db2777] hover:text-white dark:border-[#56364b] dark:bg-[#241726] dark:text-[#f2dce8] dark:hover:border-[#ff78be]"
           >
-            <Icon name={item.icon} />
-            <span class="sr-only">{item.value}</span>
+            <Icon name={item.icon} class="h-4 w-4" aria-hidden="true" />
+            <span>{item.label}</span>
           </a>
         </li>
       ))}

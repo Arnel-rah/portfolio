@@ -6,56 +6,55 @@ import InfoRow from "../components/InfoRow.astro";
 import { Icon } from "astro-icon/components";
 
 const intro = [
-  "I'm a junior SysOps engineer based in Antananarivo, Madagascar, with a focus on Linux administration and operational automation.",
-  "I work with containers, shell scripts, infrastructure-as-code, CI/CD pipelines, system monitoring, and application delivery. My goal is to make environments reproducible, documented, and easier to operate.",
-  "I replace repetitive manual work with small, reliable tools and versioned procedures. I also use GitHub to build in public and keep my operational work reviewable.",
+  "I'm an L3 IT student at Haute École d'Informatique (HEI) in Antananarivo, Madagascar, preparing for a first internship in SysOps, Linux system administration, DevOps, or infrastructure engineering.",
+  "I develop practical skills through hands-on projects in Linux, Docker, Go, infrastructure automation, and monitoring. I'm currently learning Terraform and building a foundation in AWS and CI/CD.",
+  "I'm interested in reliable infrastructure: understanding how systems behave, solving operational problems, documenting how to reproduce a setup, and improving it iteratively.",
 ];
 
-const services = [
+const learningFocus = [
   {
-    title: "Linux & systems",
-    text: "Linux environment setup, package management, users and permissions, services, logs, networking checks, and repeatable shell automation.",
+    title: "Linux and systems",
+    text: "Building practical familiarity with Linux and Debian administration and the day-to-day operation of systems.",
   },
   {
-    title: "Containers & delivery",
-    text: "Dockerized workloads, Compose environments, container lifecycle automation, and GitHub Actions pipelines for build, test, and deployment.",
+    title: "Containers and delivery",
+    text: "Using Docker in project workflows and learning CI/CD fundamentals with GitHub Actions.",
   },
   {
-    title: "Automation & IaC",
-    text: "Terraform and scripts to reduce manual configuration, provision consistent environments, and document infrastructure changes.",
+    title: "Infrastructure automation",
+    text: "Learning Terraform and applying infrastructure-as-code concepts in hands-on projects.",
   },
   {
-    title: "Monitoring & operations",
-    text: "Go and Python operational tools, process and port checks, health endpoints, logs, backup procedures, and incident-oriented runbooks.",
+    title: "Monitoring and operations",
+    text: "Exploring Prometheus and Grafana, and using Go to build small operational tools.",
   },
 ];
 
 const principles = [
-  "Make systems observable before adding complexity.",
-  "Automate tasks that are repetitive, risky, or difficult to reproduce.",
-  "Prefer least-privilege access, secure configuration, and documented recovery steps.",
-  "Treat backups, logs, health checks, and rollback as first-class requirements.",
+  "Learn by building and testing small, reproducible projects.",
+  "Break operational problems down and document steps so they are easier to repeat.",
+  "Improve systems incrementally, with reliability and observability in mind.",
 ];
 
 const stack = [
-  { name: "Linux", icon: "lucide:terminal" },
-  { name: "Terraform", icon: "simple-icons:terraform" },
+  { name: "Linux / Debian", icon: "lucide:terminal" },
+  { name: "Git and GitHub", icon: "simple-icons:github" },
   { name: "Docker", icon: "simple-icons:docker" },
-  { name: "GitHub Actions", icon: "simple-icons:githubactions" },
-  { name: "Bash", icon: "simple-icons:gnubash" },
+  { name: "GitHub Actions / CI/CD fundamentals", icon: "simple-icons:githubactions" },
+  { name: "AWS fundamentals", icon: "simple-icons:amazonaws" },
+  { name: "Terraform (learning)", icon: "simple-icons:terraform" },
+  { name: "Prometheus and Grafana", icon: "lucide:cloud" },
   { name: "Go", icon: "simple-icons:go" },
-  { name: "Python", icon: "simple-icons:python" },
 ];
 ---
 
 <Layout title="About — RAHARINANDRASANA Willys Sadi Arnel">
   <Nav />
 
-  <!-- About me -->
   <section class="mb-12 sm:mb-20">
     <div class="mb-6 flex items-center gap-2.5">
       <span class="inline-block h-3 w-3 shrink-0 rounded-full bg-[#db2777]"></span>
-      <h1 class="section-title text-slate-950 dark:text-white">About Me</h1>
+      <h1 id="main-content" tabindex="-1" class="section-title text-slate-950 dark:text-white">About Me</h1>
     </div>
 
     <div class="max-w-2xl space-y-5 text-base leading-7 text-slate-700 text-pretty dark:text-slate-300 sm:space-y-4 sm:text-lg sm:leading-relaxed">
@@ -68,15 +67,14 @@ const stack = [
     </div>
   </section>
 
-  <!-- What I do -->
   <section class="mb-12 sm:mb-20">
     <div class="mb-6 flex items-center gap-2.5">
       <span class="inline-block h-3 w-3 shrink-0 rounded-full bg-[#db2777]"></span>
-      <h2 class="section-title text-slate-950 dark:text-white">What I Do</h2>
+      <h2 class="section-title text-slate-950 dark:text-white">Learning Focus</h2>
     </div>
 
     <ul class="grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2 sm:gap-y-6">
-      {services.map((item) => (
+      {learningFocus.map((item) => (
         <li class="border-t border-slate-300 pt-4 dark:border-slate-700">
           <h3 class="font-mono text-lg font-semibold text-slate-950 dark:text-white">
             {item.title}
@@ -91,12 +89,11 @@ const stack = [
     <p class="mt-7 font-mono text-base text-slate-500 dark:text-slate-400">
       Real examples in{" "}
       <a href="/#projects" class="text-[#281522] underline decoration-[#e12d87] underline-offset-4 dark:text-[#fff0f8]">
-        Featured Projects
+        Selected Projects
       </a>.
     </p>
   </section>
 
-  <!-- How I work -->
   <section class="mb-12 sm:mb-20">
     <div class="mb-6 flex items-center gap-2.5">
       <span class="inline-block h-3 w-3 shrink-0 rounded-full bg-[#db2777]"></span>
@@ -113,7 +110,6 @@ const stack = [
     </ul>
   </section>
 
-  <!-- Background -->
   <section class="mb-12 sm:mb-20">
     <div class="mb-6 flex items-center gap-2.5">
       <span class="inline-block h-3 w-3 shrink-0 rounded-full bg-[#db2777]"></span>
@@ -129,9 +125,9 @@ const stack = [
         </InfoRow>
       </div>
       <div class="relative pl-3 font-mono sm:pl-4">
-        <InfoRow label="Foundation">
+        <InfoRow label="Education">
           <span class="break-words font-mono text-base font-semibold leading-7 text-slate-900 dark:text-white sm:text-lg">
-            Mathematics & Computer Science, University of Ankatso
+            L3 student, Haute École d'Informatique (HEI)
           </span>
         </InfoRow>
       </div>
@@ -145,18 +141,17 @@ const stack = [
       <div class="relative pl-3 font-mono sm:pl-4">
         <InfoRow label="Work mode">
           <span class="break-words font-mono text-base font-semibold leading-7 text-slate-900 dark:text-white sm:text-lg">
-            Portfolio and personal projects
+            Seeking an internship; open to remote and on-site opportunities
           </span>
         </InfoRow>
       </div>
     </dl>
   </section>
 
-  <!-- Tools -->
   <section class="mb-12 sm:mb-16">
     <div class="mb-6 flex items-center gap-2.5">
       <span class="inline-block h-3 w-3 shrink-0 rounded-full bg-[#db2777]"></span>
-      <h2 class="section-title text-slate-950 dark:text-white">Tools I Use</h2>
+      <h2 class="section-title text-slate-950 dark:text-white">Technical Skills</h2>
     </div>
 
     <ul class="grid grid-cols-2 gap-x-4 gap-y-4 font-mono sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-3">
@@ -169,7 +164,6 @@ const stack = [
     </ul>
   </section>
 
-  <!-- Contact -->
   <section class="mb-8 sm:mb-12">
     <div class="mb-4 flex items-center gap-2.5">
       <span class="inline-block h-3 w-3 shrink-0 rounded-full bg-[#db2777]"></span>

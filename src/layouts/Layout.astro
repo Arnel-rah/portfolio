@@ -7,11 +7,11 @@ interface Props {
 
 const {
   title,
-  description = "RAHARINANDRASANA Willys Sadi Arnel — SysOps Engineer portfolio, focused on Linux systems, automation, containers, and infrastructure operations.",
+  description = "L3 student at HEI in Antananarivo, Madagascar, seeking a SysOps, DevOps, or infrastructure internship. Focused on Linux, infrastructure, and automation.",
   image,
 } = Astro.props;
 
-const siteURL = Astro.site || "https://arnel.dev";
+const siteURL = Astro.site || "https://sadiarnel.me";
 const canonicalURL = new URL(Astro.url.pathname, siteURL);
 const ogImage = image ? new URL(image, siteURL) : undefined;
 
@@ -32,7 +32,7 @@ const fontsHref =
     <link rel="canonical" href={canonicalURL} />
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url} />
+    <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {ogImage && <meta property="og:image" content={ogImage} />}
@@ -76,6 +76,10 @@ const fontsHref =
   <body
     class="min-h-dvh overflow-x-hidden bg-[#fff6fb] text-[#281522] antialiased transition-colors duration-200 selection:bg-[#f5b5d3] selection:text-[#281522] dark:bg-[#160d18] dark:text-[#fff0f8] dark:selection:bg-[#85265a] dark:selection:text-white"
   >
+    <a
+      href="#main-content"
+      class="fixed left-4 top-4 z-50 -translate-y-[150%] rounded-md bg-[#281522] px-4 py-3 font-mono text-sm font-semibold text-white transition-transform focus:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#db2777] motion-reduce:transition-none"
+    >Skip to main content</a>
     <main class="mx-auto w-full max-w-4xl px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3 sm:px-8 sm:pb-16 sm:pt-6">
       <slot />
     </main>

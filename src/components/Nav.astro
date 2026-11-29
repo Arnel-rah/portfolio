@@ -20,7 +20,7 @@ const isAboutPage = Astro.url.pathname === "/about";
 
     <div class="flex items-center gap-3">
       <div class="flex items-center gap-3 font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 sm:gap-5">
-        <a href="/#projects" class="hidden transition-colors hover:text-[#c2186a] dark:hover:text-[#ff78be] sm:inline">work</a>
+        <a href="/#projects" class="transition-colors hover:text-[#c2186a] dark:hover:text-[#ff78be]">projects</a>
         <a
           href="/about"
           aria-current={isAboutPage ? "page" : undefined}
