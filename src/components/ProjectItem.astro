@@ -15,12 +15,12 @@ interface Props {
 
 const { title, purpose, problem, workflow, contribution, tech, repo, architecture, setup, badge, index } =
   Astro.props;
-const topPadding = index === 1 ? "pt-2 sm:pt-3" : "pt-5 sm:pt-7";
+const topPadding = index === 1 ? "pt-2" : "pt-5";
 ---
 
 <article
   class:list={[
-    "-mx-2 border-b border-[#e7bfd2] px-2 pb-5 last:border-0 dark:border-[#56364b] sm:pb-7",
+    "-mx-2 border-b border-[#e7bfd2] px-2 pb-5 last:border-0 dark:border-[#56364b] sm:pb-6",
     topPadding,
   ]}
 >
@@ -42,34 +42,17 @@ const topPadding = index === 1 ? "pt-2 sm:pt-3" : "pt-5 sm:pt-7";
         )}
       </div>
 
-      <p class="mt-2 max-w-2xl text-base leading-7 text-slate-700 dark:text-slate-300 sm:text-lg">
+      <p class="mt-2 max-w-2xl text-base leading-7 text-slate-700 dark:text-slate-300">
         {purpose}
       </p>
 
-      <dl class="mt-4 grid gap-3 text-base leading-7 sm:grid-cols-2 sm:gap-x-8">
-        <div>
-          <dt class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Problem</dt>
-          <dd class="mt-1 text-slate-700 dark:text-slate-300">{problem}</dd>
-        </div>
-        <div>
-          <dt class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Workflow</dt>
-          <dd class="mt-1 text-slate-700 dark:text-slate-300">{workflow}</dd>
-        </div>
-        <div class="sm:col-span-2">
-          <dt class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">My contribution</dt>
-          <dd class="mt-1 text-slate-700 dark:text-slate-300">{contribution}</dd>
-        </div>
-      </dl>
-
-      <ul aria-label={`${title} technologies`} class="mt-4 flex flex-wrap gap-2">
+      <ul aria-label={`${title} technologies`} class="mt-3 flex flex-wrap gap-x-3 gap-y-1 font-mono text-sm text-slate-600 dark:text-slate-400">
         {tech.map((item) => (
-          <li class="rounded-full border border-[#e7bfd2] px-3 py-1 font-mono text-sm text-slate-700 dark:border-[#56364b] dark:text-slate-300">
-            {item}
-          </li>
+          <li class="after:ml-3 after:text-[#c2186a] after:content-['/'] last:after:content-none">{item}</li>
         ))}
       </ul>
 
-      <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-mono text-base font-semibold">
+      <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm font-semibold">
         <a
           href={repo}
           target="_blank"
@@ -93,6 +76,26 @@ const topPadding = index === 1 ? "pt-2 sm:pt-3" : "pt-5 sm:pt-7";
           >Setup guide ↗</a>
         )}
       </div>
+
+      <details class="mt-4 max-w-2xl">
+          <summary class="w-fit cursor-pointer font-mono text-sm font-semibold text-slate-600 underline decoration-[#e12d87] underline-offset-4 marker:text-[#c2186a] hover:text-[#c2186a] dark:text-slate-300 dark:hover:text-[#ff78be]">
+            Project notes
+          </summary>
+          <dl class="mt-4 grid gap-4 text-sm leading-6 sm:grid-cols-2 sm:gap-x-8">
+            <div>
+              <dt class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Problem</dt>
+              <dd class="mt-1 text-slate-700 dark:text-slate-300">{problem}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Workflow</dt>
+              <dd class="mt-1 text-slate-700 dark:text-slate-300">{workflow}</dd>
+            </div>
+            <div class="sm:col-span-2">
+              <dt class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">My contribution</dt>
+              <dd class="mt-1 text-slate-700 dark:text-slate-300">{contribution}</dd>
+            </div>
+          </dl>
+      </details>
     </div>
   </div>
 </article>
