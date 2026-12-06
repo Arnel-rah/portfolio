@@ -27,9 +27,12 @@ const fontsHref =
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff6fb" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#160d18" />
+    
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
@@ -42,7 +45,6 @@ const fontsHref =
     <meta name="twitter:description" content={description} />
     {ogImage && <meta name="twitter:image" content={ogImage} />}
 
-    <!-- Thème appliqué avant le premier affichage (évite le flash) -->
     <script is:inline>
       (function () {
         var dark = false;
